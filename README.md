@@ -65,3 +65,10 @@ Expected: 204 No Content, empty body.
 curl http://localhost:8080/api/v1/monitors
 
 Should now return an empty array [].
+
+
+=========
+
+./mvnw clean compile    -> to compile the project
+docker-compose up -d    -> run this to up postgres and rest of the docker services up BEFORE running project
+./mvnw spring-boot:run  -> to run the project
