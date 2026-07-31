@@ -1,8 +1,14 @@
 {
   "name": "PulseCheck Dev",
-  "image": "mcr.microsoft.com/devcontainers/java:17",
+  "image": "mcr.microsoft.com/devcontainers/base:debian",
   "features": {
-    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "17",
+      "installMaven": true
+    },
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {
+      "moby": false
+    }
   },
   "customizations": {
     "vscode": {
@@ -13,6 +19,5 @@
         "ms-azuretools.vscode-docker"
       ]
     }
-  },
-  "postCreateCommand": "java --version"
+  }
 }
