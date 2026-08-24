@@ -17,6 +17,4 @@ public interface AuthService {
 
     LoginResponse login(LoginRequest request); // logins a user and returns a signed JWT string
 
-    String validateToken(String token); //returns true/false to check a valid/invalid JWT token for api requests after login
-
 }

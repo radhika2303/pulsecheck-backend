@@ -80,15 +80,4 @@ public class AuthServiceImplementation implements AuthService {
                 .compact();
     }
 
-    public String validateToken(String token) {
-        SecretKey key = Keys.hmacShaKeyFor(jwtSecret.getBytes(StandardCharsets.UTF_8));
-        
-        Claims claims = Jwts.parserBuilder()
-                        .setSigningKey(key)  // Pass the SecretKey object instead of string
-                        .build()
-                        .parseClaimsJws(token)
-                        .getBody();
-        return claims.getSubject(); 
-    }
-
 }
